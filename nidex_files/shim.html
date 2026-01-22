@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<!-- saved from url=(0132)blob:https://3l1bg11b5xuf805rmk6hbuqjmj7z1p5p96er6jar27f98h521a-h858592233.scf.usercontent.goog/d7dcb8aa-6702-4c1f-98b6-477136353701 -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjI2NmM5YTIxZDM4NGQzZmU0OGMyZjNhYjNiZmE1NjQ0Yzk0ZmY3Y2UiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxNDMxODIzNzgxNTYxMjMwMTgxOCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiI1MWJjZmVjM2Y4ZTQtaW5kZXguaHRtbC03MDgifSwiZXhwIjoxNzY5MDY4MTM0LCJpYXQiOjE3NjkwNjQ1MzQsImFsZyI6IlJTMjU2In0.gZ-mJQwexCnpwehDbzs-TQgj1gsS5DDHyQLvqF734gAiO3ZgjbATmOZhxBugoBQXOH9uBZbbF9WhrsRjDL6kpYcoau_sq29wYgDqH8mVOEL-Wfa8Inhh6NQ4WTRggwNnmhFAXtXvq0JMG738I-k4PZsjUyWUvQYh_LZFG3nciAb_dsRRbDN218vnmGXhP24JU81YgXEa41TGA0FtHxFvdQ4pRKB4tUR3WahVLQlSmBNkVNjzWhv-uZIuo1wmE0a9nvkNGbgVrKYqbR-MpF5eeM206De725zJsuSq7fsGEwI5UKGZCXG7ZeDHqQj7lUTPIr6f8M1LpSN7YGPEcTgs0Q","51bcfec3f8e4-index.html-708")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>溶出曲线 F1/F2 自动分析工具</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #000000;
+      --muted: #666666;
+      --line: #dddddd;
+      --radius: 4px;
+      font-family: "Times New Roman", "SimSun", serif;
+    }
+    
+    body { 
+      margin: 0; 
+      background-color: #f5f5f5; 
+      color: var(--text); 
+      padding: 20px;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    
+    h1 { font-size: 22px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+    }
+
+    .row { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 15px; }
+    
+    label { font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block; }
+
+    input, textarea, button {
+      border: 1px solid #000;
+      padding: 8px 12px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    button { 
+      cursor: pointer; 
+      background: #000; 
+      color: #fff;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.8; }
+    
+    .btn-secondary { background: #fff; color: #000; }
+
+    textarea { width: 100%; min-height: 120px; font-family: monospace; }
+
+    table {
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 6px 4px; 
+      text-align: center; 
+    }
+
+    th { background: #eee; }
+    .is-ref { background-color: #f9f9f9; }
+    
+    .res-col { background-color: #fffde7; font-weight: bold; width: 50px; }
+    .ok { color: #000; }
+    .ng { color: red; text-decoration: underline; }
+
+    .canvas-container {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #000;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    /* 关键：显示时限制宽度，导出时使用内部高分辨率 */
+    canvas { width: 100%; height: auto; display: block; }
+    
+    .export-group { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>溶出曲线分析 (F1/F2 高清版)</h1>
+  
+  <div class="card">
+    <div class="row">
+      <div style="flex: 1;">
+        <label>数据粘贴区 (自动识别行列/批号文本)</label>
+        <textarea id="pasteBox" placeholder="Time在第一行或第一列均可识别..."></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>n 计算阈值(%)</label>
+        <input id="threshold" type="number" value="85" style="width:60px;">
+      </div>
+      <button id="applyPaste">解析并更新数据</button>
+      <button id="fillDemo" class="btn-secondary">载入示例数据</button>
+      <div class="export-group">
+        <button id="downloadPng">导出超清 PNG</button>
+        <button id="downloadSvg" class="btn-secondary" style="border: 2px solid #000;">导出矢量 SVG (可转EMF)</button>
+      </div>
+    </div>
+    <div style="font-size:11px; color:#666;">
+      * 分辨率升级：导出图片像素为 2000x1250。图例显示原始文本。参考线：X=15, Y=85。
+    </div>
+  </div>
+
+  <div class="card">
+    <label>数据预览与计算结果</label>
+    <div style="overflow:auto;">
+      <table id="resTable">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="canvas-container">
+      <!-- 内部分辨率翻倍 2000x1250 (16:10) -->
+      <canvas id="chart" width="2000" height="1250"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const isNum = (x) => typeof x === "number" && !Number.isNaN(x) && Number.isFinite(x);
+  const isValidationBatch = (label) => /^\d{10}$/.test(label.trim());
+
+  const colorPalette = ["#1f77b4", "#2ca02c", "#9467bd", "#ff7f0e", "#17becf", "#e377c2", "#8c564b", "#bcbd22"];
+  const markers = ['circle', 'square', 'triangle', 'diamond', 'cross'];
+
+  function calcN(values, threshold){
+    const filled = values.filter(v => isNum(v));
+    let c = 0;
+    for (const v of filled){ if (v < threshold) c++; }
+    return Math.min(c + 1, filled.length);
+  }
+
+  function calcF2(ref, test, n){
+    if (n < 3) return NaN;
+    let s = 0;
+    for (let i=0; i<n; i++){ s += Math.pow(ref[i] - test[i], 2); }
+    return 50 * Math.log10(100 / Math.sqrt(1 + (s / n)));
+  }
+
+  function calcF1(ref, test, n){
+    if (n <= 0) return NaN;
+    let num = 0, den = 0;
+    for (let i=0; i<n; i++){ num += Math.abs(ref[i] - test[i]); den += ref[i]; }
+    return den === 0 ? NaN : (num / den) * 100;
+  }
+
+  function parseSmartMatrix(text){
+    const lines = text.trim().split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+    if (lines.length < 2) return null;
+    const grid = lines.map(line => line.split(/\t|,/).map(cell => cell.trim()));
+    let rowNums = 0;
+    for(let j=1; j<grid[0].length; j++) if(!isNaN(parseFloat(grid[0][j]))) rowNums++;
+    let colNums = 0;
+    for(let i=1; i<grid.length; i++) if(!isNaN(parseFloat(grid[i][0]))) colNums++;
+
+    let finalGrid = grid;
+    if (colNums > rowNums) {
+        finalGrid = grid[0].map((_, colIndex) => grid.map(row => row[colIndex]));
+    }
+
+    const times = finalGrid[0].slice(1).map(x => Number(x));
+    const series = [];
+    for (let i=1; i<finalGrid.length; i++){
+      const cells = finalGrid[i];
+      const label = cells[0] || `Batch_${i}`;
+      const values = cells.slice(1).map(x => isNum(Number(x)) ? Math.max(0, Math.min(110, Number(x))) : NaN);
+      series.push({ label, values, isTest: isValidationBatch(label) });
+    }
+    let refIndex = series.findIndex(s => !s.isTest);
+    if (refIndex === -1) refIndex = 0;
+    series.forEach((s, i) => { s.role = (i === refIndex) ? 'REF' : 'TEST'; });
+    return { times, series, refIdx: refIndex };
+  }
+
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+
+  /**
+   * 绘图函数：所有尺寸基于 canvas 原始分辨率 (2000x1250)
+   */
+  function drawChart(times, series, threshold){
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    
+    // 高清适配比例 (之前是基于1000计算，现在倍率为2)
+    const S = 2; 
+    const padL = 90 * S, padR = 60 * S, padT = 50 * S, padB = 85 * S;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const tFilled = times.filter(isNum);
+    const xMax = tFilled.length ? Math.max(...tFilled) : 60;
+    const yMax = 110;
+
+    const xToPx = (x) => padL + (x / (xMax || 1)) * plotW;
+    const yToPx = (y) => padT + (1 - (y / yMax)) * plotH;
+
+    // 1. 背景与坐标轴
+    ctx.fillStyle = "#fff"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = "#000"; ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+    // 2. 网格与标注
+    ctx.strokeStyle = "#eee"; ctx.lineWidth = 1 * S;
+    ctx.font = (14 * S) + "px Times New Roman";
+    ctx.fillStyle = "#000";
+    
+    // Y 轴
+    ctx.textAlign = "right";
+    for (let y=0; y<=yMax; y+=20){
+      const py = yToPx(y); ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+      ctx.fillText(y, padL - (10 * S), py + (5 * S));
+    }
+
+    // X 轴
+    ctx.textAlign = "center";
+    Array.from(new Set(times.filter(isNum))).sort((a,b)=>a-b).forEach(t => {
+      const px = xToPx(t); ctx.beginPath(); ctx.moveTo(px, H - padB); ctx.lineTo(px, H - padB + (6 * S)); ctx.stroke();
+      ctx.fillText(t, px, H - padB + (22 * S));
+    });
+
+    // 3. 红色参考线 X=15, Y=85 (虚线)
+    ctx.save();
+    ctx.setLineDash([10 * S, 6 * S]); ctx.strokeStyle = "red"; ctx.lineWidth = 1.5 * S;
+    const py85 = yToPx(85), px15 = xToPx(15);
+    ctx.beginPath(); ctx.moveTo(padL, py85); ctx.lineTo(W - padR, py85); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px15, padT); ctx.lineTo(px15, H - padB); ctx.stroke();
+    ctx.fillStyle = "red"; ctx.textAlign = "left"; 
+    ctx.font = "bold " + (14 * S) + "px Times New Roman";
+    ctx.fillText("Y=85%", W - padR + (5 * S), py85 + (5 * S));
+    ctx.textAlign = "center"; ctx.fillText("X=15", px15, padT - (10 * S));
+    ctx.restore();
+
+    // 4. 绘制数据曲线
+    series.forEach((s, idx) => {
+      const sColor = colorPalette[idx % colorPalette.length];
+      ctx.strokeStyle = sColor; ctx.lineWidth = 2 * S;
+      ctx.setLineDash([12, 6]);
+      
+      ctx.beginPath();
+      let first = true;
+      for (let i=0; i<times.length; i++){
+        if (!isNum(times[i]) || !isNum(s.values[i])) continue;
+        const px = xToPx(times[i]), py = yToPx(s.values[i]);
+        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 绘制高清标记点
+      const mType = markers[idx % markers.length];
+      for (let i=0; i<times.length; i++){
+        if (!isNum(times[i]) || !isNum(s.values[i])) continue;
+        drawMarker(ctx, xToPx(times[i]), yToPx(s.values[i]), mType, sColor, 4.5 * S);
+      }
+    });
+
+    // 5. 坐标轴主标题
+    ctx.fillStyle = "#000"; ctx.font = "bold " + (16 * S) + "px Times New Roman"; ctx.textAlign = "center";
+    ctx.fillText("Time (min)", padL + plotW/2, H - (15 * S));
+    ctx.save();
+    ctx.translate(30 * S, padT + plotH/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText("Dissolution (%)", 0, 0);
+    ctx.restore();
+
+    // 6. 右下角图例
+    drawLegend(ctx, W, H, padR, padB, series, S);
+  }
+
+  function drawMarker(ctx, px, py, type, color, size) {
+    ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.beginPath();
+    if (type === 'circle') ctx.arc(px, py, size, 0, Math.PI*2);
+    else if (type === 'square') ctx.rect(px-size, py-size, size*2, size*2);
+    else if (type === 'triangle') { ctx.moveTo(px, py-size-2); ctx.lineTo(px+size+2, py+size); ctx.lineTo(px-size-2, py+size); ctx.closePath(); }
+    else if (type === 'diamond') { ctx.moveTo(px, py-size-2); ctx.lineTo(px+size+2, py); ctx.lineTo(px, py+size+2); ctx.lineTo(px-size-2, py); ctx.closePath(); }
+    else { ctx.moveTo(px-size, py-size); ctx.lineTo(px+size, py+size); ctx.moveTo(px+size, py-size); ctx.lineTo(px-size, py+size); }
+    ctx.fill(); ctx.stroke();
+  }
+
+  function drawLegend(ctx, W, H, padR, padB, series, S) {
+    const legFontSize = 13 * S; ctx.font = legFontSize + "px Times New Roman";
+    const legPadding = 10 * S, legItemHeight = 22 * S;
+    let maxLabelW = 0;
+    series.forEach(s => {
+      const w = ctx.measureText(s.label).width;
+      if (w > maxLabelW) maxLabelW = w;
+    });
+    const legW = maxLabelW + (55 * S), legH = series.length * legItemHeight + legPadding;
+    const legX = W - padR - legW - (10 * S), legY = H - padB - legH - (10 * S);
+    
+    ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.strokeStyle = "#ccc"; ctx.lineWidth = 1 * S;
+    ctx.fillRect(legX, legY, legW, legH); ctx.strokeRect(legX, legY, legW, legH);
+    
+    series.forEach((s, idx) => {
+      const sColor = colorPalette[idx % colorPalette.length];
+      const iy = legY + legPadding + idx * legItemHeight;
+      ctx.strokeStyle = sColor; ctx.lineWidth = 1.5 * S; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(legX + (5 * S), iy + (5 * S)); ctx.lineTo(legX + (35 * S), iy + (5 * S)); ctx.stroke(); ctx.setLineDash([]);
+      drawMarker(ctx, legX + (20 * S), iy + (5 * S), markers[idx % markers.length], sColor, 3.5 * S);
+      ctx.fillStyle = "#000"; ctx.textAlign = "left";
+      ctx.fillText(s.label, legX + (42 * S), iy + (10 * S));
+    });
+  }
+
+  function generateSvg() {
+    if (!state.series.length) return "";
+    const W = 1000, H = 625; // SVG 导出通常基于标准尺寸
+    const padL = 90, padR = 60, padT = 50, padB = 85;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xMax = Math.max(...state.times.filter(isNum));
+    const yMax = 110;
+    const xToPx = (x) => padL + (x / (xMax || 1)) * plotW;
+    const yToPx = (y) => padT + (1 - (y / yMax)) * plotH;
+
+    let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman">`;
+    svg += `<rect width="100%" height="100%" fill="white" />`;
+    // Grid
+    for (let y=0; y<=yMax; y+=20) {
+      svg += `<line x1="${padL}" y1="${yToPx(y)}" x2="${W-padR}" y2="${yToPx(y)}" stroke="#eee" />`;
+      svg += `<text x="${padL-10}" y="${yToPx(y)+5}" text-anchor="end" font-size="14">${y}</text>`;
+    }
+    // Ref Lines
+    svg += `<line x1="${padL}" y1="${yToPx(85)}" x2="${W-padR}" y2="${yToPx(85)}" stroke="red" stroke-dasharray="6,4" stroke-width="1.5" />`;
+    svg += `<line x1="${xToPx(15)}" y1="${padT}" x2="${xToPx(15)}" y2="${H-padB}" stroke="red" stroke-dasharray="6,4" stroke-width="1.5" />`;
+    // Curves (Simple paths for SVG)
+    state.series.forEach((s, idx) => {
+      const color = colorPalette[idx % colorPalette.length];
+      let pts = "";
+      for (let i=0; i<state.times.length; i++) {
+        if (isNum(state.times[i]) && isNum(s.values[i])) pts += `${xToPx(state.times[i])},${yToPx(s.values[i])} `;
+      }
+      svg += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="6,3" />`;
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  let state = { times: [], series: [], refIdx: 0 };
+
+  function updateAll(){
+    const threshold = Number(document.getElementById("threshold").value);
+    if (!state.series.length) return;
+    const thead = document.getElementById("thead"), tbody = document.getElementById("tbody");
+    thead.innerHTML = `<tr><th>Batch ID</th>${state.times.map(t=>`<th>${t}</th>`).join('')}<th class="res-col">n</th><th class="res-col">F1</th><th class="res-col">F2</th></tr>`;
+    const ref = state.series[state.refIdx];
+    tbody.innerHTML = state.series.map((s) => {
+      const n = calcN(s.values, threshold), f1 = calcF1(ref.values, s.values, n), f2 = calcF2(ref.values, s.values, n);
+      return `<tr><td style="text-align:left; padding-left:8px;">${s.label}</td>${s.values.map(v=>`<td>${isNum(v)?v:''}</td>`).join('')}<td class="res-col">${s.role==='REF'?'-':n}</td><td class="res-col ${s.role!=='REF'&&f1>15?'ng':'ok'}">${s.role==='REF'?'-':(isNum(f1)?f1.toFixed(1):'N/A')}</td><td class="res-col ${s.role!=='REF'&&f2<50?'ng':'ok'}">${s.role==='REF'?'-':(isNum(f2)?f2.toFixed(1):'N/A')}</td></tr>`;
+    }).join('');
+    drawChart(state.times, state.series, threshold);
+  }
+
+  document.getElementById("applyPaste").onclick = () => {
+    const data = parseSmartMatrix(document.getElementById("pasteBox").value);
+    if (data) { state = data; updateAll(); } else alert("解析失败");
+  };
+
+  document.getElementById("fillDemo").onclick = () => {
+    document.getElementById("pasteBox").value = "Time\tREF_Batch\t2024010001\t2024010002\n5\t30\t28\t32\n10\t55\t50\t58\n15\t82\t78\t85\n20\t90\t88\t92\n30\t95\t94\t96\n45\t98\t97\t99\n60\t99\t99\t100";
+    state = parseSmartMatrix(document.getElementById("pasteBox").value);
+    updateAll();
+  };
+
+  document.getElementById("downloadPng").onclick = () => {
+    const link = document.createElement("a");
+    link.download = "Dissolution_Report_HD.png";
+    // toDataURL 在高清 Canvas 下会直接导出高清像素
+    link.href = canvas.toDataURL("image/png", 1.0);
+    link.click();
+  };
+
+  document.getElementById("downloadSvg").onclick = () => {
+    const svgContent = generateSvg();
+    const blob = new Blob([svgContent], {type: 'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "Dissolution_Report.svg";
+    link.click(); URL.revokeObjectURL(url);
+  };
+</script>
+
+</body></html>
